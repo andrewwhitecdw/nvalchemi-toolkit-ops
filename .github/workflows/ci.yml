@@ -136,9 +136,11 @@ jobs:
       - name: Get PR number from branch
         if: startsWith(github.ref, 'refs/heads/pull-request/')
         id: get-pr-num
+        env:
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          PR_NUM=$(echo ${{ github.ref_name }} | grep -oE '[0-9]+$')
-          echo "pr_num=$PR_NUM" >> $GITHUB_OUTPUT
+          PR_NUM=$(printf '%s\n' "$REF_NAME" | grep -oE '[0-9]+$')
+          echo "pr_num=$PR_NUM" >> "$GITHUB_OUTPUT"
 
       - name: Get PR labels
         id: get-labels
