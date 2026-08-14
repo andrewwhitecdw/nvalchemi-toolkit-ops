@@ -18,10 +18,12 @@ __version__ = "0.4.1"
 import warp as wp
 
 wp.config.quiet = True
-try:
-    wp.init()
-except RuntimeError as e:
-    raise RuntimeError(
-        "Failed to initialize warp, likely due to missing drivers and/or devices."
-        " Make sure you have the correct CUDA version, and that GPUs are available."
-    ) from e
+if not wp.is_initialized():
+    try:
+        wp.init()
+    except RuntimeError as e:
+        raise RuntimeError(
+            "Failed to initialize warp, likely due to missing drivers and/or devices."
+            " Make sure you have the correct CUDA version, and that GPUs are available."
+            f" Original error: {e}"
+        ) from e
