@@ -412,13 +412,6 @@ structure ${TEMPLATE_FILE}
 end structure
 EOF
 
-    if [[ ! -f "$inp_file" ]]; then
-        warn "Failed to create input file: $inp_file"
-        fail_count=$((fail_count + 1))
-        failed_sizes+=("$n_atoms")
-        continue
-    fi
-
     # Run Packmol with output capture
     echo "  Running Packmol..."
 
