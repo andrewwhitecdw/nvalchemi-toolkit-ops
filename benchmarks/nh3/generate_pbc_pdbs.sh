@@ -258,7 +258,7 @@ Example content:
 fi
 
 # Validate ammonia.pdb has expected atoms
-atom_count=$(grep -c "^HETATM\|^ATOM" "$TEMPLATE_FILE" 2>/dev/null || echo "0")
+atom_count=$(grep -Ec "^(HETATM|ATOM)" "$TEMPLATE_FILE" 2>/dev/null || echo "0")
 if [[ "$atom_count" -ne 4 ]]; then
     error_exit "Template '$TEMPLATE_FILE' should have exactly 4 atoms (1 N + 3 H), found: $atom_count"
 fi
